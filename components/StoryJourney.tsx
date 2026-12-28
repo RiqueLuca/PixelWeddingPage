@@ -14,19 +14,19 @@ import Particles from "./Particles";
 import Couple from "./Couple";
 import SpriteImage from "./SpriteImage";
 import { story, type StoryChapter } from "@/lib/config";
-import { props } from "@/lib/assets";
+import { props, characters } from "@/lib/assets";
 
 const N = story.length;
 
 // Per-scene ground colors + ambient particle type.
 const sceneStyle: Record<
   StoryChapter["scene"],
-  { ground: string; groundTop: string; particle: "petals" | "hearts" | "stars" | "leaves" }
+  { ground: string; groundTop: string; particle: "petals" | "hearts" | "stars" | "leaves" | "snow" }
 > = {
-  parque: { ground: "#2f6b2a", groundTop: "#5fa83f", particle: "leaves" },
-  cafeteria: { ground: "#5a4636", groundTop: "#8a6b4a", particle: "hearts" },
+  amigos: { ground: "#5a3c28", groundTop: "#8a6038", particle: "hearts" },
+  japones: { ground: "#5a3340", groundTop: "#8a4a58", particle: "petals" },
   praia: { ground: "#cda86a", groundTop: "#ecd29a", particle: "stars" },
-  pedido: { ground: "#3a2a4d", groundTop: "#6b4a8a", particle: "petals" },
+  campos: { ground: "#9fb0c0", groundTop: "#e2ecf4", particle: "snow" },
 };
 
 function SceneArt({ chapter }: { chapter: StoryChapter }) {
@@ -47,21 +47,33 @@ function SceneArt({ chapter }: { chapter: StoryChapter }) {
       </div>
 
       {/* scene-specific props sit on the ground (bottom ~ 19vh) */}
-      {chapter.scene === "parque" && (
+      {chapter.scene === "amigos" && (
         <>
-          <SpriteImage src={props.tree} alt="" fallback="🌳" className="absolute bottom-[18vh] left-[8%] h-[34vh] w-auto" />
-          <SpriteImage src={props.tree} alt="" fallback="🌳" className="absolute bottom-[18vh] right-[10%] h-[28vh] w-auto" style={{ transform: "scaleX(-1)" }} />
-          <SpriteImage src={props.bush} alt="" fallback="🌸" className="absolute bottom-[18vh] left-[60%] h-[12vh] w-auto" />
-          <SpriteImage src={props.bench} alt="" fallback="🪑" className="absolute bottom-[18vh] left-[70%] h-[14vh] w-auto" />
-          <SpriteImage src={props.lamp} alt="" fallback="💡" className="absolute bottom-[18vh] left-[40%] h-[26vh] w-auto animate-flicker" />
+          {/* cozy string lights across the top for the party vibe */}
+          <div className="absolute left-0 right-0 top-[11vh] h-[5vh]" aria-hidden>
+            <div className="absolute inset-x-[6%] top-0 border-t-2 border-dashed border-gold/40" />
+            {Array.from({ length: 12 }).map((_, i) => (
+              <span
+                key={i}
+                className="absolute top-[0.6vh] h-2 w-2 rounded-full bg-gold-soft shadow-[0_0_8px_2px_rgba(245,196,81,0.6)] animate-flicker"
+                style={{ left: `${8 + i * 7}%`, animationDelay: `${i * 0.3}s` }}
+              />
+            ))}
+          </div>
+          <SpriteImage src={props.lamp} alt="" fallback="💡" className="absolute bottom-[18vh] left-[6%] h-[26vh] w-auto animate-flicker" />
+          <SpriteImage src={props.cafeTable} alt="" fallback="🍽️" className="absolute bottom-[18vh] left-[62%] h-[15vh] w-auto" />
+          <SpriteImage src={props.bush} alt="" fallback="🌿" className="absolute bottom-[18vh] left-[82%] h-[11vh] w-auto" />
+          {/* Felipe & Mariana — the friends who introduced the couple */}
+          <SpriteImage src={characters.felipe} alt="Felipe" fallback="🧑" className="absolute bottom-[18vh] left-[16%] h-[16vh] w-auto" />
+          <SpriteImage src={characters.mariana} alt="Mariana" fallback="👩" className="absolute bottom-[18vh] left-[52%] h-[16vh] w-auto" style={{ transform: "scaleX(-1)" }} />
         </>
       )}
-      {chapter.scene === "cafeteria" && (
+      {chapter.scene === "japones" && (
         <>
-          <SpriteImage src={props.cafe} alt="" fallback="🏠" className="absolute bottom-[18vh] left-[12%] h-[40vh] w-auto" />
-          <SpriteImage src={props.cafeTable} alt="" fallback="☕" className="absolute bottom-[18vh] left-[58%] h-[16vh] w-auto" />
-          <SpriteImage src={props.lamp} alt="" fallback="💡" className="absolute bottom-[18vh] right-[12%] h-[26vh] w-auto animate-flicker" />
-          <SpriteImage src={props.bush} alt="" fallback="🌿" className="absolute bottom-[18vh] right-[28%] h-[11vh] w-auto" />
+          <SpriteImage src={props.izakaya} alt="" fallback="🏮" className="absolute bottom-[18vh] left-[6%] h-[42vh] w-auto" />
+          <SpriteImage src={props.lamp} alt="" fallback="🏮" className="absolute bottom-[18vh] right-[9%] h-[24vh] w-auto animate-flicker" />
+          {/* their table, in the foreground beside the couple */}
+          <SpriteImage src={props.sushiTable} alt="" fallback="🍣" className="absolute bottom-[16vh] left-[50%] h-[16vh] w-auto" />
         </>
       )}
       {chapter.scene === "praia" && (
@@ -83,11 +95,14 @@ function SceneArt({ chapter }: { chapter: StoryChapter }) {
           <SpriteImage src={props.umbrella} alt="" fallback="⛱️" className="absolute bottom-[18vh] right-[14%] h-[20vh] w-auto" />
         </>
       )}
-      {chapter.scene === "pedido" && (
+      {chapter.scene === "campos" && (
         <>
-          <SpriteImage src={props.arch} alt="" fallback="💒" className="absolute bottom-[18vh] left-1/2 h-[40vh] w-auto -translate-x-1/2" />
-          <SpriteImage src={props.lamp} alt="" fallback="🕯️" className="absolute bottom-[18vh] left-[14%] h-[24vh] w-auto animate-flicker" />
-          <SpriteImage src={props.lamp} alt="" fallback="🕯️" className="absolute bottom-[18vh] right-[14%] h-[24vh] w-auto animate-flicker" style={{ animationDelay: "1s" }} />
+          <SpriteImage src={props.chalet} alt="" fallback="🏔️" className="absolute bottom-[18vh] left-[8%] h-[38vh] w-auto" />
+          <SpriteImage src={props.pine} alt="" fallback="🌲" className="absolute bottom-[18vh] left-[22%] h-[26vh] w-auto" />
+          <SpriteImage src={props.pine} alt="" fallback="🌲" className="absolute bottom-[18vh] right-[22%] h-[34vh] w-auto" />
+          <SpriteImage src={props.pine} alt="" fallback="🌲" className="absolute bottom-[18vh] right-[7%] h-[24vh] w-auto" />
+          <SpriteImage src={props.arch} alt="" fallback="💒" className="absolute bottom-[18vh] left-1/2 h-[38vh] w-auto -translate-x-1/2" />
+          <SpriteImage src={props.firepit} alt="" fallback="🔥" className="absolute bottom-[18vh] left-[63%] h-[12vh] w-auto" />
           <SpriteImage src={props.ring} alt="" fallback="💍" className="absolute bottom-[46vh] left-1/2 h-[8vh] w-auto -translate-x-1/2 animate-float-slow" />
         </>
       )}

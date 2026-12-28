@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-type Kind = "petals" | "hearts" | "stars" | "leaves";
+type Kind = "petals" | "hearts" | "stars" | "leaves" | "snow";
 
 type P = {
   x: number;
@@ -22,6 +22,7 @@ const palettes: Record<Kind, string[]> = {
   hearts: ["#e87a9a", "#f4b8c8", "#ff9d6c"],
   stars: ["#ffe6a8", "#f5c451", "#fff4e0", "#a8c8ff"],
   leaves: ["#9bd36a", "#5fa83f", "#f5c451", "#d49a2a"],
+  snow: ["#ffffff", "#eaf2ff", "#cfe0f5"],
 };
 
 /** Draw one pixel particle as a tiny shape (no anti-aliasing). */
@@ -42,6 +43,13 @@ function drawParticle(ctx: CanvasRenderingContext2D, p: P, kind: Kind) {
   } else if (kind === "leaves") {
     ctx.fillRect(p.x, p.y, s * 2, s);
     ctx.fillRect(p.x + s, p.y + s, s * 2, s);
+  } else if (kind === "snow") {
+    // tiny snowflake (pixel plus)
+    ctx.fillRect(p.x + s, p.y, s, s);
+    ctx.fillRect(p.x, p.y + s, s, s);
+    ctx.fillRect(p.x + s, p.y + s, s, s);
+    ctx.fillRect(p.x + s * 2, p.y + s, s, s);
+    ctx.fillRect(p.x + s, p.y + s * 2, s, s);
   } else {
     // petal: little 2x diamond
     ctx.fillRect(p.x + s, p.y, s, s);

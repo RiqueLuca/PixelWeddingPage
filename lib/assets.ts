@@ -22,6 +22,12 @@ export const props = {
   bouquet: a("/assets/props/bouquet.png"),
   minimap: a("/assets/props/minimap.png"),
   cloud: a("/assets/props/cloud.png"),
+  // Chapter-specific scenery.
+  izakaya: a("/assets/props/izakaya.png"), // restaurante japonês (Cap. II)
+  sushiTable: a("/assets/props/sushi-table.png"),
+  chalet: a("/assets/props/chalet.png"), // Campos do Jordão (Cap. IV)
+  pine: a("/assets/props/pine.png"),
+  firepit: a("/assets/props/firepit.png"),
 };
 
 export const characters = {
@@ -31,6 +37,9 @@ export const characters = {
   // Front-facing — used for the standing hero pose.
   groomFront: a("/assets/characters/groom-south.png"),
   brideFront: a("/assets/characters/bride-south.png"),
+  // Friends who introduced the couple (Cap. I).
+  felipe: a("/assets/characters/felipe.png"),
+  mariana: a("/assets/characters/mariana.png"),
 };
 
 export const tiles = {
@@ -46,7 +55,7 @@ export const audio = {
 // Gallery photos — drop your pictures here (any size; they'll render pixelated).
 export const gallery = [
   { src: a("/assets/gallery/foto1.png"), title: "Carta I", caption: "O Encontro" },
-  { src: a("/assets/gallery/foto2.png"), title: "Carta II", caption: "Primeiro Café" },
+  { src: a("/assets/gallery/foto2.png"), title: "Carta II", caption: "Primeiro Encontro" },
   { src: a("/assets/gallery/foto3.png"), title: "Carta III", caption: "A Viagem" },
   { src: a("/assets/gallery/foto4.png"), title: "Carta IV", caption: "O Pedido" },
   { src: a("/assets/gallery/foto5.png"), title: "Carta V", caption: "Aventuras" },

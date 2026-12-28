@@ -34,7 +34,7 @@ Quase tudo de texto/conteúdo está em [`lib/config.ts`](lib/config.ts):
 - **Local, endereço, horário, dress code** da seção do casamento.
 - **Link de RSVP** (`rsvp.url`): cole aqui o link do seu Google Forms. Se ficar
   vazio, o botão "Confirmar presença" abre um e-mail pré-preenchido.
-- **`story[]`**: os 4 capítulos da história (parque, cafeteria, praia, pedido),
+- **`story[]`**: os 4 capítulos da história (amigos, japones, praia, campos),
   com os diálogos no balão estilo JRPG.
 
 > ⚠️ Alguns valores estão como **placeholder** ("A definir", "Endereço a
