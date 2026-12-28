@@ -63,9 +63,18 @@ function SceneArt({ chapter }: { chapter: StoryChapter }) {
           <SpriteImage src={props.lamp} alt="" fallback="💡" className="absolute bottom-[18vh] left-[6%] h-[26vh] w-auto animate-flicker" />
           <SpriteImage src={props.cafeTable} alt="" fallback="🍽️" className="absolute bottom-[18vh] left-[62%] h-[15vh] w-auto" />
           <SpriteImage src={props.bush} alt="" fallback="🌿" className="absolute bottom-[18vh] left-[82%] h-[11vh] w-auto" />
-          {/* Felipe & Mariana — the friends who introduced the couple (feet on ground surface) */}
-          <SpriteImage src={characters.felipe} alt="Felipe" fallback="🧑" className="absolute bottom-[20vh] left-[16%] h-[16vh] w-auto" />
-          <SpriteImage src={characters.mariana} alt="Mariana" fallback="👩" className="absolute bottom-[20vh] left-[52%] h-[16vh] w-auto" style={{ transform: "scaleX(-1)" }} />
+          {/* Felipe & Mariana — the friends who introduced the couple.
+              Each sits in a shrink-to-fit column so a soft ground shadow can be
+              centred under their feet (same cue the couple gets), which keeps
+              them reading as planted on the ground rather than sunk into it. */}
+          <div className="absolute bottom-[20vh] left-[16%] flex h-[16vh] flex-col items-center">
+            <SpriteImage src={characters.felipe} alt="Felipe" fallback="🧑" className="h-full w-auto" />
+            <span className="absolute -bottom-1 left-1/2 -z-10 h-[1.4vh] w-[7vh] -translate-x-1/2 rounded-[50%] bg-night-deep/45 blur-[2px]" aria-hidden />
+          </div>
+          <div className="absolute bottom-[20vh] left-[52%] flex h-[16vh] flex-col items-center">
+            <SpriteImage src={characters.mariana} alt="Mariana" fallback="👩" className="h-full w-auto" style={{ transform: "scaleX(-1)" }} />
+            <span className="absolute -bottom-1 left-1/2 -z-10 h-[1.4vh] w-[7vh] -translate-x-1/2 rounded-[50%] bg-night-deep/45 blur-[2px]" aria-hidden />
+          </div>
         </>
       )}
       {chapter.scene === "japones" && (
@@ -105,7 +114,7 @@ function SceneArt({ chapter }: { chapter: StoryChapter }) {
           <SpriteImage src={props.firepit} alt="" fallback="🔥" className="absolute bottom-[18vh] left-[63%] h-[12vh] w-auto" />
           {/* ring centered over the arch apex — the float animation lives on the
               inner image so it can't clobber the wrapper's horizontal centering */}
-          <div className="absolute bottom-[47vh] left-1/2 h-[8vh] -translate-x-1/2">
+          <div className="absolute bottom-[40vh] left-1/2 h-[8vh] -translate-x-1/2">
             <SpriteImage src={props.ring} alt="" fallback="💍" className="h-full w-auto animate-float-slow" />
           </div>
         </>
