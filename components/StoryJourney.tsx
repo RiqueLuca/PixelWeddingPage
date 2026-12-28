@@ -63,9 +63,9 @@ function SceneArt({ chapter }: { chapter: StoryChapter }) {
           <SpriteImage src={props.lamp} alt="" fallback="💡" className="absolute bottom-[18vh] left-[6%] h-[26vh] w-auto animate-flicker" />
           <SpriteImage src={props.cafeTable} alt="" fallback="🍽️" className="absolute bottom-[18vh] left-[62%] h-[15vh] w-auto" />
           <SpriteImage src={props.bush} alt="" fallback="🌿" className="absolute bottom-[18vh] left-[82%] h-[11vh] w-auto" />
-          {/* Felipe & Mariana — the friends who introduced the couple */}
-          <SpriteImage src={characters.felipe} alt="Felipe" fallback="🧑" className="absolute bottom-[18vh] left-[16%] h-[16vh] w-auto" />
-          <SpriteImage src={characters.mariana} alt="Mariana" fallback="👩" className="absolute bottom-[18vh] left-[52%] h-[16vh] w-auto" style={{ transform: "scaleX(-1)" }} />
+          {/* Felipe & Mariana — the friends who introduced the couple (feet on ground surface) */}
+          <SpriteImage src={characters.felipe} alt="Felipe" fallback="🧑" className="absolute bottom-[20vh] left-[16%] h-[16vh] w-auto" />
+          <SpriteImage src={characters.mariana} alt="Mariana" fallback="👩" className="absolute bottom-[20vh] left-[52%] h-[16vh] w-auto" style={{ transform: "scaleX(-1)" }} />
         </>
       )}
       {chapter.scene === "japones" && (
@@ -103,7 +103,11 @@ function SceneArt({ chapter }: { chapter: StoryChapter }) {
           <SpriteImage src={props.pine} alt="" fallback="🌲" className="absolute bottom-[18vh] right-[7%] h-[24vh] w-auto" />
           <SpriteImage src={props.arch} alt="" fallback="💒" className="absolute bottom-[18vh] left-1/2 h-[38vh] w-auto -translate-x-1/2" />
           <SpriteImage src={props.firepit} alt="" fallback="🔥" className="absolute bottom-[18vh] left-[63%] h-[12vh] w-auto" />
-          <SpriteImage src={props.ring} alt="" fallback="💍" className="absolute bottom-[46vh] left-1/2 h-[8vh] w-auto -translate-x-1/2 animate-float-slow" />
+          {/* ring centered over the arch apex — the float animation lives on the
+              inner image so it can't clobber the wrapper's horizontal centering */}
+          <div className="absolute bottom-[47vh] left-1/2 h-[8vh] -translate-x-1/2">
+            <SpriteImage src={props.ring} alt="" fallback="💍" className="h-full w-auto animate-float-slow" />
+          </div>
         </>
       )}
     </div>
@@ -174,8 +178,8 @@ export default function StoryJourney() {
           ))}
         </motion.div>
 
-        {/* the couple, walking in place near center-left */}
-        <div className="pointer-events-none absolute bottom-[18vh] left-[34%] z-20 -translate-x-1/2">
+        {/* the couple, walking in place near center-left (feet on ground surface) */}
+        <div className="pointer-events-none absolute bottom-[20vh] left-[34%] z-20 -translate-x-1/2">
           <Couple height={120} walking shadow />
         </div>
 
