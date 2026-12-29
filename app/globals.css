@@ -142,11 +142,11 @@ canvas {
   .text-shimmer {
     background: linear-gradient(
       90deg,
-      #f5c451 0%,
-      #fff4e0 25%,
-      #f4b8c8 50%,
-      #fff4e0 75%,
-      #f5c451 100%
+      #ffdd82 0%,
+      #fffaf0 25%,
+      #ffc9dc 50%,
+      #fffaf0 75%,
+      #ffdd82 100%
     );
     background-size: 200% auto;
     -webkit-background-clip: text;

@@ -53,10 +53,9 @@ export const story: StoryChapter[] = [
     scene: "japones",
     title: "Capítulo II — O Primeiro Encontro",
     date: "Jantar no restaurante japonês",
-    speaker: "Thayna",
+    speaker: "Narrador",
     dialogue: [
-      "Entre temakis, risadas e hashis trapalhões, o primeiro encontro virou +999 de afeto.",
-      "Thayna: — Com você, até escolher o rodízio vira uma quest épica. 🍣",
+      "Entre temakis, risadas e hashis, o primeiro encontro virou +999 de afeto.",
     ],
   },
   {
@@ -67,7 +66,7 @@ export const story: StoryChapter[] = [
     speaker: "Narrador",
     dialogue: [
       "Pés na areia, mãos dadas — exploraram litorais e colecionaram pôr do sol.",
-      "Henrique & Thayna: — Level up no amor! 🌊",
+      "Level up no amor! 🌊",
     ],
   },
   {

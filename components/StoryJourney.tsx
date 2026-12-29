@@ -94,12 +94,7 @@ function SceneArt({ chapter }: { chapter: StoryChapter }) {
       )}
       {chapter.scene === "campos" && (
         <>
-          <SpriteImage src={props.chalet} alt="" fallback="🏔️" className="absolute bottom-[18vh] left-[8%] h-[38vh] w-auto" />
-          <SpriteImage src={props.pine} alt="" fallback="🌲" className="absolute bottom-[18vh] left-[22%] h-[26vh] w-auto" />
-          <SpriteImage src={props.pine} alt="" fallback="🌲" className="absolute bottom-[18vh] right-[22%] h-[34vh] w-auto" />
-          <SpriteImage src={props.pine} alt="" fallback="🌲" className="absolute bottom-[18vh] right-[7%] h-[24vh] w-auto" />
           <SpriteImage src={props.arch} alt="" fallback="💒" className="absolute bottom-[18vh] left-1/2 h-[38vh] w-auto -translate-x-1/2" />
-          <SpriteImage src={props.firepit} alt="" fallback="🔥" className="absolute bottom-[18vh] left-[63%] h-[12vh] w-auto" />
           {/* ring centered over the arch apex — the float animation lives on the
               inner image so it can't clobber the wrapper's horizontal centering */}
           <div className="absolute bottom-[36vh] left-1/2 h-[8vh] -translate-x-1/2">

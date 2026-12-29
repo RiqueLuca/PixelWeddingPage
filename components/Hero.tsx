@@ -6,9 +6,7 @@ import Starfield from "./Starfield";
 import Particles from "./Particles";
 import Couple from "./Couple";
 import Countdown from "./Countdown";
-import SpriteImage from "./SpriteImage";
 import { wedding } from "@/lib/config";
-import { props } from "@/lib/assets";
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -52,38 +50,13 @@ export default function Hero() {
         </div>
       </motion.div>
 
-      {/* Distant skyline with flickering windows */}
+      {/* Distant horizon band */}
       <motion.div
         style={{ y: hillsY }}
         className="pointer-events-none absolute bottom-0 left-0 right-0 h-48 sm:h-60"
         aria-hidden
       >
         <div className="absolute bottom-0 left-0 right-0 h-28 bg-[#1a1033]" />
-        <SpriteImage
-          src={props.cottage}
-          alt=""
-          fallback=""
-          className="absolute bottom-20 left-[6%] h-24 w-auto animate-flicker opacity-90"
-        />
-        <SpriteImage
-          src={props.tree}
-          alt=""
-          fallback=""
-          className="absolute bottom-20 left-[24%] hidden h-28 w-auto opacity-90 sm:block"
-        />
-        <SpriteImage
-          src={props.cottage}
-          alt=""
-          fallback=""
-          className="absolute bottom-20 right-[8%] h-20 w-auto animate-flicker opacity-90"
-          style={{ animationDelay: "1.5s", transform: "scaleX(-1)" }}
-        />
-        <SpriteImage
-          src={props.tree}
-          alt=""
-          fallback=""
-          className="absolute bottom-20 right-[26%] hidden h-24 w-auto opacity-90 sm:block"
-        />
       </motion.div>
 
       <Particles kind="stars" count={22} />

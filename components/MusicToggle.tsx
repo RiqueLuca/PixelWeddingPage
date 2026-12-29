@@ -5,8 +5,10 @@ import { audio } from "@/lib/assets";
 
 /**
  * Fixed pixel button that plays/pauses looping ambient music.
- * Browsers block autoplay with sound, so it starts paused until the user
- * clicks. If the audio file is missing it disables itself silently.
+ * The music tries to start on its own as soon as the page loads. Browsers block
+ * autoplay-with-sound until the first user gesture, so if that initial attempt
+ * is rejected we retry on the first interaction (pointer/touch/key/scroll).
+ * The person can mute at any time with the button. Missing file = disabled.
  */
 export default function MusicToggle() {
   const ref = useRef<HTMLAudioElement>(null);
@@ -17,6 +19,32 @@ export default function MusicToggle() {
     const el = ref.current;
     if (!el) return;
     el.volume = 0.35;
+
+    let done = false;
+    const events = ["pointerdown", "touchstart", "keydown", "scroll"] as const;
+    const removeListeners = () => {
+      events.forEach((ev) => window.removeEventListener(ev, tryStart));
+    };
+    async function tryStart() {
+      const node = ref.current;
+      if (done || !node) return;
+      try {
+        await node.play();
+        done = true;
+        setPlaying(true);
+        removeListeners();
+      } catch {
+        // autoplay still blocked — keep waiting for the next gesture
+      }
+    }
+
+    // attempt immediately; if blocked, the listeners pick up the first gesture
+    tryStart();
+    events.forEach((ev) =>
+      window.addEventListener(ev, tryStart, { passive: true })
+    );
+
+    return removeListeners;
   }, []);
 
   const toggle = async () => {
@@ -41,7 +69,7 @@ export default function MusicToggle() {
         ref={ref}
         src={audio.ambient}
         loop
-        preload="none"
+        preload="auto"
         onError={() => setAvailable(false)}
       />
       <button
