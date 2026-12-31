@@ -196,6 +196,30 @@ export default function StoryJourney() {
           </AnimatePresence>
         </div>
 
+        {/* gentle scroll hint on the first chapter — guides mobile visitors
+            through the pinned, scroll-driven journey, then fades away */}
+        <AnimatePresence>
+          {active === 0 && (
+            <motion.div
+              key="scroll-hint"
+              className="pointer-events-none absolute left-1/2 top-[33vh] z-30 -translate-x-1/2 text-center"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6 }}
+              aria-hidden
+            >
+              <motion.span
+                className="font-display text-[0.5rem] tracking-wide text-cream/55 sm:text-[0.6rem]"
+                animate={reduce ? undefined : { y: [0, 5, 0] }}
+                transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+              >
+                role para continuar ▼
+              </motion.span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         {/* JRPG dialogue */}
         <div className="absolute bottom-6 left-1/2 z-30 w-[92%] max-w-2xl -translate-x-1/2">
           <AnimatePresence mode="wait">
@@ -223,8 +247,8 @@ export default function StoryJourney() {
           </AnimatePresence>
         </div>
 
-        {/* progress dots */}
-        <div className="absolute right-4 top-1/2 z-30 flex -translate-y-1/2 flex-col gap-2">
+        {/* progress dots + subtle "keep scrolling" chevron */}
+        <div className="absolute right-4 top-1/2 z-30 flex -translate-y-1/2 flex-col items-center gap-2">
           {story.map((c, i) => (
             <span
               key={c.id}
@@ -233,6 +257,16 @@ export default function StoryJourney() {
               } transition-transform`}
             />
           ))}
+          {active < N - 1 && (
+            <motion.span
+              className="font-display mt-1 text-[0.55rem] leading-none text-cream/50"
+              animate={reduce ? undefined : { y: [0, 4, 0] }}
+              transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+              aria-hidden
+            >
+              ▼
+            </motion.span>
+          )}
         </div>
       </div>
     </section>
