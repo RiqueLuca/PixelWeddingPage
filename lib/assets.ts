@@ -51,13 +51,3 @@ export const tiles = {
 export const audio = {
   ambient: a("/audio/ambient.mp3"),
 };
-
-// Gallery photos — drop your pictures here (any size; they'll render pixelated).
-export const gallery = [
-  { src: a("/assets/gallery/foto1.png"), title: "Carta I", caption: "O Encontro" },
-  { src: a("/assets/gallery/foto2.png"), title: "Carta II", caption: "Primeiro Encontro" },
-  { src: a("/assets/gallery/foto3.png"), title: "Carta III", caption: "A Viagem" },
-  { src: a("/assets/gallery/foto4.png"), title: "Carta IV", caption: "O Pedido" },
-  { src: a("/assets/gallery/foto5.png"), title: "Carta V", caption: "Aventuras" },
-  { src: a("/assets/gallery/foto6.png"), title: "Carta VI", caption: "Para Sempre" },
-];

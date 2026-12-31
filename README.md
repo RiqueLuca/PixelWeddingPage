@@ -42,13 +42,6 @@ Quase tudo de texto/conteúdo está em [`lib/config.ts`](lib/config.ts):
 
 ---
 
-## 📸 Adicionar suas fotos (galeria)
-
-Coloque 6 imagens em `public/assets/gallery/` com os nomes:
-`foto1.png`, `foto2.png`, ... `foto6.png` (qualquer tamanho — são exibidas
-pixeladas dentro das "cartas colecionáveis"). Pode trocar os títulos/legendas
-em `gallery` dentro de [`lib/assets.ts`](lib/assets.ts).
-
 ## 🎵 Música ambiente
 
 Coloque um arquivo em `public/audio/ambient.mp3`. O botão **SOM** (canto
@@ -79,7 +72,7 @@ python scripts/trim.py     # corta a transparência sobrando
 
 ```
 app/                 layout, página única, estilos globais
-components/          Hero, StoryJourney, WeddingInfo, Gallery, Finale,
+components/          Hero, StoryJourney, WeddingInfo, Finale,
                      Countdown, Couple, Particles, Starfield, MusicToggle...
 lib/config.ts        TODO o conteúdo editável (nomes, data, evento, história)
 lib/assets.ts        caminhos dos sprites/props
